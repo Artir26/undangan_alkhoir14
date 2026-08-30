@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#071b14">
+<title>Maulid Nabi Muhammad ﷺ — Al Khoir Wal Barokah</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --gold:#c7a45b;
+  --gold2:#e2c987;
+  --green:#718f7e;
+  --sage:#a9bbae;
+  --cream:#f7f2e8;
+  --ink:#171b18;
+  --white:#fff;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--cream);
+  color:var(--ink);
+  font-family:Inter,system-ui,sans-serif;
+  overflow-x:hidden;
+}
+body.locked{overflow:hidden}
+
+#bgVideoLayer{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:-3;
+  overflow:hidden;
+  display:none;
+  opacity:.30;
+}
+#bgVideoLayer video{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+#bgShade{
+  position:absolute;
+  inset:0;
+  background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.28));
+}
+#slide2Layer{display:none}
+
+.page{
+  min-height:100svh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:32px 18px;
+  position:relative;
+}
+
+/* COVER: video is full strength, never dimmed by page opacity */
+.cover{
+  padding:0;
+  min-height:100svh;
+  background:#111;
+  overflow:hidden;
+}
+.cover video{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  opacity:1;
+}
+.cover:after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(180deg,rgba(0,0,0,.04),rgba(0,0,0,.18));
+  pointer-events:none;
+}
+.cover-logo{
+  position:absolute;
+  top:max(24px,env(safe-area-inset-top));
+  left:50%;
+  transform:translateX(-50%);
+  z-index:2;
+  width:min(180px,48vw);
+  height:auto;
+  opacity:1;
+  filter:drop-shadow(0 5px 10px rgba(0,0,0,.42));
+}
+.open-btn{
+  position:absolute;
+  z-index:3;
+  bottom:max(38px,env(safe-area-inset-bottom));
+  left:50%;
+  transform:translateX(-50%);
+  border:1px solid rgba(255,255,255,.85);
+  background:rgba(113,143,126,.88);
+  color:#fff;
+  padding:14px 25px;
+  border-radius:999px;
+  font-weight:700;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  box-shadow:0 10px 35px rgba(0,0,0,.38);
+  backdrop-filter:blur(8px);
+}
+.scroll-note{
+  position:absolute;
+  bottom:92px;
+  z-index:2;
+  font-size:11px;
+  letter-spacing:.2em;
+  color:#fff;
+  text-shadow:0 1px 0 #000,0 0 7px #000;
+  opacity:.88;
+  text-transform:uppercase;
+}
+
+.card{
+  width:min(100%,560px);
+  position:relative;
+  padding:28px 20px;
+  border:1px solid rgba(199,164,91,.42);
+  border-radius:26px;
+  background:rgba(255,255,255,.30);
+  backdrop-filter:blur(8px);
+  box-shadow:0 20px 70px rgba(0,0,0,.20);
+}
+
+/* Bright artwork/logo remains crisp and unaffected by card opacity. */
+.logo-top{
+  display:block;
+  width:min(260px,72vw);
+  height:auto;
+  margin:0 auto 18px;
+  filter:drop-shadow(0 5px 8px rgba(0,0,0,.32));
+}
+.eyebrow{
+  font-size:12px;
+  letter-spacing:.20em;
+  text-transform:uppercase;
+  text-align:center;
+  color:var(--gold);
+  font-weight:800;
+  text-shadow:
+    -1px -1px 0 #fff, 1px -1px 0 #fff,
+    -1px 1px 0 #fff, 1px 1px 0 #fff,
+    0 2px 7px rgba(0,0,0,.38);
+}
+h1,h2{
+  font-family:"Cormorant Garamond",serif;
+  margin:10px 0;
+  text-align:center;
+  line-height:.98;
+}
+h1{
+  font-size:clamp(44px,12vw,76px);
+  color:#111;
+  -webkit-text-stroke:1.6px #fff;
+  text-shadow:
+    0 0 2px #fff,
+    0 0 7px rgba(255,255,255,.92),
+    0 5px 16px rgba(255,255,255,.72);
+}
+h2{
+  font-size:clamp(34px,9vw,56px);
+  color:var(--gold2);
+  -webkit-text-stroke:1.2px #27382f;
+  text-shadow:
+    0 0 2px #27382f,
+    0 2px 5px rgba(255,255,255,.65),
+    0 5px 14px rgba(0,0,0,.28);
+}
+h3{
+  font-family:"Cormorant Garamond",serif;
+  font-size:29px;
+  color:var(--gold2);
+  text-align:center;
+  margin:10px 0 18px;
+  -webkit-text-stroke:1px #27382f;
+  text-shadow:0 2px 5px rgba(255,255,255,.7),0 5px 12px rgba(0,0,0,.25);
+}
+p,li{
+  color:#111;
+  font-size:15px;
+  line-height:1.8;
+  -webkit-text-stroke:.35px #fff;
+  text-shadow:
+    -1px -1px 0 rgba(255,255,255,.95),
+    1px -1px 0 rgba(255,255,255,.95),
+    -1px 1px 0 rgba(255,255,255,.95),
+    1px 1px 0 rgba(255,255,255,.95),
+    0 3px 9px rgba(255,255,255,.72);
+}
+.center{text-align:center}
+.intro-line{
+  width:70px;
+  height:2px;
+  background:var(--gold);
+  margin:22px auto;
+  box-shadow:0 0 7px rgba(255,255,255,.9);
+}
+.quote{
+  font-family:"Amiri",serif;
+  font-size:20px;
+  line-height:1.8;
+  text-align:center;
+}
+.calligraphy{
+  width:100%;
+  max-width:520px;
+  margin:12px auto 18px;
+  display:block;
+  filter:drop-shadow(0 8px 16px rgba(0,0,0,.35));
+}
+.habaib{
+  width:100%;
+  max-width:540px;
+  display:block;
+  margin:0 auto 18px;
+  filter:drop-shadow(0 12px 25px rgba(0,0,0,.38));
+}
+.list{margin:0;padding-left:21px}
+.list li{margin:8px 0}
+.info-grid{display:grid;gap:12px;margin-top:18px}
+.info{
+  border:1px solid rgba(113,143,126,.34);
+  border-radius:17px;
+  padding:15px;
+  background:rgba(255,255,255,.30);
+}
+.label{
+  font-size:11px;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--green);
+  font-weight:800;
+  -webkit-text-stroke:.45px #fff;
+  text-shadow:0 1px 4px rgba(255,255,255,.85);
+}
+.value{
+  margin-top:5px;
+  font-size:15px;
+  line-height:1.55;
+}
+.map-btn{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  margin:18px auto 0;
+  width:fit-content;
+  padding:13px 19px;
+  border-radius:999px;
+  background:rgba(255,255,255,.92);
+  color:#496b5a;
+  text-decoration:none;
+  font-weight:800;
+  border:1px solid rgba(113,143,126,.45);
+  box-shadow:0 8px 25px rgba(0,0,0,.20);
+}
+.map-icon{font-size:20px}
+.bank{
+  border-left:3px solid var(--gold);
+  padding:13px 15px;
+  margin:13px 0;
+  background:rgba(255,255,255,.30);
+  border-radius:0 14px 14px 0;
+}
+.bank b{
+  color:var(--gold);
+  -webkit-text-stroke:.45px #27382f;
+  text-shadow:0 1px 4px rgba(255,255,255,.85);
+}
+.closing{
+  text-align:center;
+  font-family:"Cormorant Garamond",serif;
+  font-size:25px;
+  line-height:1.45;
+  color:#111;
+  -webkit-text-stroke:.45px #fff;
+  text-shadow:0 0 7px rgba(255,255,255,.9),0 3px 7px rgba(255,255,255,.7);
+}
+.wm{
+  display:block;
+  width:min(220px,54vw);
+  height:auto;
+  margin:38px auto 4px;
+  opacity:1;
+  filter:none;
+}
+.small{font-size:12px;opacity:.9}
+@media(min-width:700px){
+  .page{padding:50px}
+  .card{padding:42px 38px}
+}
+</style>
+</head>
+<body class="locked">
+<div id="bgVideoLayer"><video id="bgVideo" muted playsinline loop preload="auto"><source src="assets/cover-video.mp4" type="video/mp4"></video><div id="bgShade"></div></div>
+
+<section class="page cover" data-slide="cover">
+  <video id="coverVideo" autoplay muted playsinline loop preload="auto"><source src="assets/cover-video.mp4" type="video/mp4"></video>
+  <img class="cover-logo" src="assets/logo-majelis.png" alt="Majelis Ta'lim Al Khoir Wal Barokah">
+  <div class="scroll-note">Undangan Maulid Nabi</div>
+  <button id="openInvitation" class="open-btn">Buka Undangan</button>
+</section>
+
+<section class="page" data-slide="intro">
+  <div class="card">
+    <img class="logo-top" src="assets/logo-majelis.png" alt="Logo Majelis">
+    <div class="eyebrow">Dalam Rangka Memperingati</div>
+    <h1>MAULID NABI<br>MUHAMMAD ﷺ</h1>
+    <div class="eyebrow">12 Rabiul Awal 1448 H</div>
+    <div class="intro-line"></div>
+    <p class="quote">Dengan penuh rasa cinta kepada Baginda Rasulullah ﷺ,</p>
+    <p>Majelis Ta’lim Al Khoir Wal Barokah dengan segala kerendahan hati mengundang kaum Muslimin dan Muslimat untuk bersama-sama menghadiri <strong>Maulid Akbar 1448 H</strong>.</p>
+    <p>Mari kita hadir dalam satu majelis, menyatukan hati dalam lantunan shalawat, mengenang perjuangan Rasulullah ﷺ, serta meneladani kemuliaan akhlak beliau.</p>
+  </div>
+</section>
+
+<section class="page" data-slide="habaib">
+  <div class="card">
+    <h2>Bersama Para Habaib</h2>
+    <img class="habaib" src="assets/para-habaib.png" alt="Para Habaib">
+    <ul class="list">
+      <li><strong>Habib Muhammad Bagir BSA</strong></li>
+      <li><strong>Habib Umar bin Thoha Al Habsyi</strong> — Manado</li>
+      <li><strong>Habib Abdurrahman bin Kamel Assegaf</strong></li>
+      <li><strong>Habib Zaky bin Abdurrahman Alaydrus</strong></li>
+    </ul>
+    <img class="calligraphy" src="assets/maulid-akbar-1448.png" alt="Maulid Akbar 1448 H">
+  </div>
+</section>
+
+<section class="page" data-slide="waktu">
+  <div class="card">
+    <h2>Waktu &amp; Tempat</h2>
+    <div class="info-grid">
+      <div class="info"><div class="label">Hari &amp; Tanggal</div><div class="value"><strong>Ahad, 06 September 2026</strong></div></div>
+      <div class="info"><div class="label">Waktu</div><div class="value"><strong>09.00 WIT – Selesai</strong></div></div>
+      <div class="info"><div class="label">Tempat</div><div class="value"><strong>Gedung M.T Al Khoir Wal Barokah</strong><br>Jl. Falajawa No.3, Jati Perumnas, Kec. Ternate Selatan<br>Kota Ternate, Maluku Utara</div></div>
+      <div class="info"><div class="label">Keterangan</div><div class="value"><strong>Terbuka untuk Umum</strong><br><em>Ikhwan &amp; Akhwat</em></div></div>
+    </div>
+    <a class="map-btn" target="_blank" rel="noopener" href="https://www.google.com/maps/place/Majelis+Ta'lim+Al+Khoir+Wal+Barokah,+Jl.+Falajawa+No.3,+Jati+Perumnas,+Kec.+Ternate+Sel.,+Kota+Ternate,+Maluku+Utara/data=!4m2!3m1!1s0x329cb40e4d6a8321:0xfadf7fc3ab017682!18m1!1e1">
+      <span class="map-icon">📍</span> Buka Lokasi Maps
+    </a>
+  </div>
+</section>
+
+<section class="page" data-slide="donasi">
+  <div class="card">
+    <h2>Donasi</h2>
+    <p class="center">Untuk partisipasinya silahkan Transfer langsung ke Rekening Majlis ini:</p>
+    <div class="bank"><b>BNI</b><br>Norek. <strong>8249 32743</strong><br>Kode Bank <strong>009</strong><br>a.n. Majelis Ta'lim Akhoir wal barokah</div>
+    <div class="bank"><b>BSI</b><br>Norek. <strong>7200384638</strong><br>Atas Nama <strong>Muhammad Baqir</strong></div>
+    <p class="center"><strong>Jazakumullah Khoiro jaza.</strong></p>
+    <div class="intro-line"></div>
+    <p class="closing">Atas perhatian Bapak/Ibu/Saudara(i), kami haturkan terima kasih.</p>
+    <p class="center"><strong>Aamiin Ya Rabbal 'Alamin.</strong></p>
+    <img class="wm" src="assets/watermark-wm.png" alt="Watermark Falakreasi">
+  </div>
+</section>
+
+<audio id="music" preload="auto" loop><source src="assets/salla-alayka-rahman.mp3" type="audio/mpeg"></audio>
+
+<script>
+(() => {
+  const openBtn = document.getElementById('openInvitation');
+  const music = document.getElementById('music');
+  const cover = document.querySelector('[data-slide="cover"]');
+  const sections = [...document.querySelectorAll('[data-slide]')];
+  const videoLayer = document.getElementById('bgVideoLayer');
+  const bgVideo = document.getElementById('bgVideo');
+  let opened = false;
+
+  function startMusic() {
+    try { music.currentTime = 22; } catch(e) {}
+    music.volume = 0.9;
+    music.play().catch(() => {});
+  }
+
+  openBtn.addEventListener('click', () => {
+    opened = true;
+    document.body.classList.remove('locked');
+    startMusic();
+    window.scrollTo({top: cover.offsetHeight, behavior:'smooth'});
+    setTimeout(() => {
+      bgVideo.play().catch(() => {});
+      updateBackground();
+    }, 500);
+  });
+
+  // Also allow the first user interaction to satisfy mobile autoplay policies.
+  ['pointerdown','touchstart','keydown'].forEach(evt => {
+    document.addEventListener(evt, () => { if(opened && music.paused) startMusic(); }, {passive:true});
+  });
+
+  function updateBackground() {
+    const y = window.scrollY + innerHeight * 0.45;
+    let current = sections[0];
+    for (const s of sections) if (s.offsetTop <= y) current = s;
+    const type = current.dataset.slide;
+
+    if (type === 'cover') {
+      videoLayer.style.display = 'none';
+    } else {
+      // Every slide after opening uses the same video background at 30%.
+      videoLayer.style.display = 'block';
+      bgVideo.play().catch(() => {});
+    }
+  }
+  addEventListener('scroll', updateBackground, {passive:true});
+  addEventListener('resize', updateBackground);
+  updateBackground();
+})();
+</script>
+</body>
+</html>
